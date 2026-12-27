@@ -3,7 +3,7 @@ import 'glightbox/dist/css/glightbox.min.css';
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
-const lightbox = GLightbox({ selector: '.gallery a' });
+const lightbox = GLightbox({ selector: '.glightbox', loop: true });
 
 function card({
   webformatURL,
@@ -17,6 +17,8 @@ function card({
   const item = document.createElement('li');
   const link = document.createElement('a');
   link.href = largeImageURL;
+  link.className = 'glightbox';
+  link.setAttribute('data-description', tags);
   link.dataset.type = 'image';
   const image = document.createElement('img');
   image.src = webformatURL;

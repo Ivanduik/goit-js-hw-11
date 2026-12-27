@@ -9,17 +9,18 @@ import {
 } from './js/render-functions.js';
 
 const form = document.querySelector('.form');
+const button = form.querySelector('button');
+
 function notify(message) {
   iziToast.error({ message, position: 'topRight' });
 }
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (form.querySelector('button').disabled) return;
+  if (button.disabled) return;
   const query = form.elements['search-text'].value.trim();
-  clearGallery();
   if (!query) return;
-  const button = form.querySelector('button');
+  clearGallery();
   button.disabled = true;
   showLoader();
   getImagesByQuery(query)
