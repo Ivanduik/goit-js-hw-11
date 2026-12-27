@@ -9,12 +9,6 @@ import {
 } from './js/render-functions.js';
 
 const form = document.querySelector('.form');
-const settings = document.querySelector('details');
-const keyInput = settings.querySelector('input');
-settings.hidden = Boolean(import.meta.env.VITE_PIXABAY_API_KEY);
-keyInput.value = sessionStorage.getItem('pixabayKey') || '';
-settings.open = !settings.hidden && !keyInput.value;
-
 function notify(message) {
   iziToast.error({ message, position: 'topRight' });
 }
@@ -25,17 +19,6 @@ form.addEventListener('submit', event => {
   const query = form.elements['search-text'].value.trim();
   clearGallery();
   if (!query) return;
-  if (!settings.hidden) {
-    const key = keyInput.value.trim();
-    if (!key) {
-      settings.open = true;
-      keyInput.focus();
-      notify('Enter your Pixabay API key first.');
-      return;
-    }
-    sessionStorage.setItem('pixabayKey', key);
-    settings.open = false;
-  }
   const button = form.querySelector('button');
   button.disabled = true;
   showLoader();
@@ -50,9 +33,7 @@ form.addEventListener('submit', event => {
       createGallery(data.hits);
     })
     .catch(() => {
-      notify(
-        'Search failed. Check your API key and connection, then try again.'
-      );
+      notify('Search failed. Check your connection, then try again.');
     })
     .finally(() => {
       hideLoader();

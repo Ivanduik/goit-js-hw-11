@@ -2,9 +2,7 @@ import axios from 'axios';
 
 export function getImagesByQuery(query) {
   const params = {
-    key:
-      import.meta.env.VITE_PIXABAY_API_KEY ||
-      sessionStorage.getItem('pixabayKey'),
+    key: import.meta.env.VITE_PIXABAY_API_KEY,
     q: query,
     image_type: 'photo',
     orientation: 'horizontal',
